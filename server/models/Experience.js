@@ -1,0 +1,11 @@
+const mongoose = require('mongoose');
+
+const ExperienceSchema = new mongoose.Schema({
+  role: { type: String, required: true },
+  company: { type: String, required: true },
+  duration: { type: String, required: true },
+  description: { type: String },
+  type: { type: String, enum: ['Experience', 'Education'], required: true }, // Reusing for both
+}, { timestamps: true });
+
+module.exports = mongoose.model('Experience', ExperienceSchema);
